@@ -13,7 +13,7 @@ export default function Navbar() {
     <nav className="navbar">
       <div className="nav-content">
         
-        {/* LEFT GROUP: Hamburger + Logo (Mobile) */}
+        {/* LEFT GROUP: Hamburger + Logo + Search (Mobile) */}
         <div className="nav-left-group">
           
           {/* 1. Hamburger Button */}
@@ -34,6 +34,13 @@ export default function Navbar() {
           {/* 2. Logo */}
           <Link href="/" className="logo" onClick={closeMenu}>
             eeeresources jntugv
+          </Link>
+
+          {/* 3. Search Icon (Added) */}
+          <Link href="/resources" style={{ display: 'flex', alignItems: 'center', color: '#003366', marginLeft: '0.5rem' }}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
           </Link>
         </div>
 
