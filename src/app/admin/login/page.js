@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { supabase } from '../../../lib/supabase'
+import { useRouter } from 'next/navigation' // Added useRouter for smoother redirection
 
 // Redirect to the Main Dashboard
 const REDIRECT_URL = '/admin' 
@@ -21,18 +22,36 @@ const EyeSlashedIcon = () => (
 )
 
 export default function AdminLogin() {
+  const router = useRouter()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [message, setMessage] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [checkingSession, setCheckingSession] = useState(true)
+
+  // --- AUTO-LOGIN CHECK ---
+  useEffect(() => {
+    const checkSession = async () => {
+      // Check if Supabase already has a session stored in this browser
+      const { data: { session } } = await supabase.auth.getSession()
+      
+      if (session) {
+        // If logged in, redirect immediately to dashboard
+        router.replace(REDIRECT_URL)
+      } else {
+        // If not, show the login form
+        setCheckingSession(false)
+      }
+    }
+    checkSession()
+  }, [router])
 
   const handleLogin = async (e) => {
     e.preventDefault() 
     setLoading(true)
     setMessage('') 
 
-    // Simple client-side validation
     if (!email.includes('@')) {
       setMessage('Please enter a valid email address.')
       setLoading(false)
@@ -49,8 +68,10 @@ export default function AdminLogin() {
         throw error
       } 
       
-      // Successful login
+      // Explicitly set session to ensure persistence
       await supabase.auth.setSession(data.session)
+      
+      // Use window.location.href for a hard refresh to ensure all admin states load correctly
       window.location.href = REDIRECT_URL
       
     } catch (error) {
@@ -61,7 +82,7 @@ export default function AdminLogin() {
     }
   }
 
-  // Common input style with focus effects
+  // Common input style
   const inputStyle = {
     width: '100%', 
     padding: '0.75rem 1rem',
@@ -81,6 +102,17 @@ export default function AdminLogin() {
   const handleBlur = (e) => {
     e.target.style.borderColor = '#ced4da';
     e.target.style.boxShadow = 'none';
+  }
+
+  // If we are checking for an existing session, show a simple loading state
+  if (checkingSession) {
+    return (
+      <main className="container" style={{ 
+        minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' 
+      }}>
+        <p style={{color: '#6b7280'}}>Checking login status...</p>
+      </main>
+    )
   }
 
   return (
