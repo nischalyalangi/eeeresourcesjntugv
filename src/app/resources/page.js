@@ -11,7 +11,7 @@ export default async function ResourcesPage({ searchParams }) {
   let subjects = []
   let error = null
 
-  // 1. Fetch Subjects
+  // 1. Build Query
   let dbQuery = supabase
     .from('subjects')
     .select('id, name, level, domain')
@@ -42,20 +42,15 @@ export default async function ResourcesPage({ searchParams }) {
   return (
     <main className="container" style={{ paddingTop: '2rem', paddingBottom: '4rem' }}>
       
-      {/* Header */}
+      {/* Header Section */}
       <div style={{ marginBottom: '2rem' }}>
-        <Link href="/" style={{ 
-          display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-          width: '40px', height: '40px', borderRadius: '50%',
-          backgroundColor: 'white', border: '1px solid #e5e7eb',
-          color: '#374151', marginBottom: '1.5rem',
-          boxShadow: '0 2px 5px rgba(0,0,0,0.05)',
-          textDecoration: 'none'
-        }}>
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        </Link>
         
-        <h1 style={{ fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', fontWeight: '800', color: '#111827', marginBottom: '0.5rem' }}>
+        <h1 style={{ 
+          fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', 
+          fontWeight: '800', 
+          color: '#111827', 
+          marginBottom: '0.5rem' 
+        }}>
           {query ? `Results for "${query}"` : "Academic Resources"}
         </h1>
         <p style={{ color: '#4b5563', fontSize: '1.1rem', maxWidth: '600px' }}>
