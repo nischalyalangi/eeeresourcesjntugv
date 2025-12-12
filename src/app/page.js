@@ -1,7 +1,7 @@
 import Link from 'next/link'
+import HeroSearch from './components/HeroSearch' // Import the new component
 
 function FeatureCard({ title, caption, linkText, colorTheme, imageUrl, href }) {
-  // Define colors based on the theme prop
   const styles = {
     blue:   { bg: '#eff6ff', text: '#2563eb' },
     green:  { bg: '#f0fdf4', text: '#16a34a' },
@@ -12,7 +12,7 @@ function FeatureCard({ title, caption, linkText, colorTheme, imageUrl, href }) {
   return (
     <Link 
       href={href} 
-      className="feature-card" // <--- This class applies the CSS hover animation
+      className="feature-card" 
       style={{ 
         backgroundColor: styles.bg, 
         borderRadius: '16px', 
@@ -26,7 +26,6 @@ function FeatureCard({ title, caption, linkText, colorTheme, imageUrl, href }) {
         boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
       }}
     >
-      {/* Image in the block */}
       {imageUrl && (
         <img 
           src={imageUrl} 
@@ -44,7 +43,6 @@ function FeatureCard({ title, caption, linkText, colorTheme, imageUrl, href }) {
         />
       )}
 
-      {/* Top Section: Title and Caption */}
       <div>
         <h3 style={{ fontSize: '1.1rem', fontWeight: '800', letterSpacing: '0.5px', marginBottom: '0.5rem', color: '#333' }}>
           {title}
@@ -54,7 +52,6 @@ function FeatureCard({ title, caption, linkText, colorTheme, imageUrl, href }) {
         </p>
       </div>
 
-      {/* Bottom Link Text */}
       <div style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.9rem', fontWeight: '600', color: styles.text }}>
         {linkText} <span>&rarr;</span>
       </div>
@@ -64,61 +61,57 @@ function FeatureCard({ title, caption, linkText, colorTheme, imageUrl, href }) {
 
 export default function Home() {
   return (
-    <main className="container" style={{ paddingTop: '1.5rem', paddingBottom: '4rem' }}>
+    <main style={{ paddingBottom: '4rem' }}>
       
-      {/* --- Main Heading --- */}
-      <h1 style={{ 
-        fontSize: '2.0rem', 
-        fontWeight: '800', 
-        color: '#212529', 
-        textAlign: 'center', 
-        marginTop: '2rem', 
-        marginBottom: '3rem' 
-      }}>
+      {/* 1. HERO SEARCH SECTION (Replaces old static text) */}
+      <HeroSearch />
+
+      <div className="container">
         
-      </h1>
+        {/* 2. FEATURE GRID */}
+        <section style={{ 
+          display: 'grid', 
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
+          gap: '1.5rem' 
+        }}>
+          
+          <FeatureCard 
+            href="/resources"
+            colorTheme="blue"
+            title="Subjects"
+            caption="View and download notes from seniors and peers."
+            linkText="Explore Subjects"
+            imageUrl="/images/book-icon.png" 
+          />
 
-      {/* --- FEATURE GRID --- */}
-      <section style={{ 
-        display: 'grid', 
-        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', /* Adjusted for better desktop spacing */
-        gap: '1.5rem' 
-      }}>
-        
-        <FeatureCard 
-          href="/resources"
-          colorTheme="blue"
-          title="Subjects"
-          caption="View and download notes from seniors and peers."
-          linkText="Explore Subjects"          
-        />
-          {/*imageUrl="/images/book-icon.png"*/}
-        {/*
-        <FeatureCard 
-          href="#"
-          colorTheme="pink"
-          title="Events"
-          caption="See upcoming workshops, guest lectures, and fests."
-          linkText="View Events"
-          imageUrl="/images/calendar-icon.png" 
-        />*/}
+          <FeatureCard 
+            href="/events"
+            colorTheme="pink"
+            title="Events"
+            caption="See upcoming workshops, guest lectures, and fests."
+            linkText="View Events"
+            imageUrl="/images/calendar-icon.png" 
+          />
 
-        <FeatureCard 
-          href="/projects"
-          colorTheme="green"
-          title="Project Ideas"
-          caption="Discover inspiration and resources for your projects."
-          linkText="Browse Projects"           
-        />
+          <FeatureCard 
+            href="/projects"
+            colorTheme="green"
+            title="Project Ideas"
+            caption="Discover inspiration and resources for your projects."
+            linkText="Browse Projects"
+            imageUrl="/images/lightbulb-icon.png" 
+          />
 
-        <FeatureCard 
-          href="/tools"
-          colorTheme="purple"
-          title="Tools"
-          caption="Essential software and utilities for EEE students."
-          linkText="Check Tools" 
-        />
-      </section>
+          <FeatureCard 
+            href="/tools"
+            colorTheme="purple"
+            title="Tools"
+            caption="Essential software and utilities for EEE students."
+            linkText="Check Tools"
+            imageUrl="/images/gear-icon.png" 
+          />
+        </section>
+      </div>
     </main>
   )
 }
