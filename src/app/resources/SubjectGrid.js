@@ -3,52 +3,47 @@
 import Link from 'next/link'
 
 function SubjectCard({ subject }) {
-  // Color Logic
-  const level = subject.level || 1;
-  const styles = {
-    1: { bg: '#f0fdf4', text: '#16a34a' }, // Green
-    2: { bg: '#eff6ff', text: '#2563eb' }, // Blue
-    3: { bg: '#fff1f2', text: '#e11d48' }, // Red
-  }[level];
+  const domain = subject.domain || 'General';
+
+  // --- DYNAMIC COLORS ---
+  // We pass these as CSS variables so the stylesheet can control visibility
+  const themes = {
+    'Circuits & Electronics':      { bg: '#eff6ff', text: '#2563eb', border: '#bfdbfe' }, // Blue
+    'Electrical Machines':         { bg: '#fffbeb', text: '#d97706', border: '#fde68a' }, // Amber
+    'Power Systems':               { bg: '#fff1f2', text: '#e11d48', border: '#fecdd3' }, // Red
+    'Control & Power Electronics': { bg: '#faf5ff', text: '#9333ea', border: '#e9d5ff' }, // Purple
+    'Renewables & EVs':            { bg: '#f0fdf4', text: '#16a34a', border: '#bbf7d0' }, // Green
+    'Computing & Instrumentation': { bg: '#f8fafc', text: '#475569', border: '#e2e8f0' }, // Slate
+    'General':                     { bg: '#ffffff', text: '#333333', border: '#e5e7eb' }, // White
+  };
+
+  const style = themes[domain] || themes['General'];
 
   return (
     <Link 
       href={`/subjects/${subject.id}`}
-      className="feature-card"
+      className="subject-card-item"
       style={{ 
-        backgroundColor: styles.bg, 
-        borderRadius: '12px', // Slightly smaller radius for a list look
-        padding: '1.0rem',   // Compact padding
-        display: 'flex',
-        alignItems: 'center', // Vertically center content
-        justifyContent: 'space-between',
-        minHeight: '80px',    // Reduced height (was 140px)
-        position: 'relative',
-        boxShadow: '0 2px 4px rgba(0,0,0,0.03)',
-        border: '1px solid rgba(0,0,0,0.02)'
+        // Pass colors as variables
+        '--theme-bg': style.bg,
+        '--theme-border': style.border,
+        '--theme-text': style.text,
       }}
     >
-      {/* Title Area */}
-      <div style={{ paddingRight: '10px' }}>
-        <h3 style={{ 
-          fontSize: '1rem', 
-          fontWeight: '700', 
-          color: '#1f2937', 
-          margin: 0, 
-          lineHeight: '1.0' 
-        }}>
+      <div style={{ flex: 1 }}>
+        {/* Domain Label (Hidden on mobile via CSS) */}
+        <span className="subject-domain-label" style={{ color: style.text }}>
+          {domain}
+        </span>
+        
+        <h3 className="subject-title">
           {subject.name}
         </h3>
       </div>
 
-      {/* Right Arrow Icon (Replaces "Open Folder" text) */}
-      <div style={{ 
-        color: styles.text, 
-        display: 'flex', 
-        alignItems: 'center',
-        opacity: 0.8 
-      }}>
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      {/* Right Arrow Icon */}
+      <div className="subject-arrow-icon" style={{ color: style.text }}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="m9 18 6-6-6-6"/>
         </svg>
       </div>
@@ -58,19 +53,13 @@ function SubjectCard({ subject }) {
 
 export default function SubjectGrid({ subjects }) {
   return (
-    <div style={{ 
-      display: 'grid', 
-      // On mobile (<560px), this forces 1 column (List View).
-      // On desktop, it expands to multiple columns.
-      gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', 
-      gap: '1rem' 
-    }}>
+    <div className="subject-grid-container">
       {subjects.length > 0 ? (
         subjects.map((subject) => (
           <SubjectCard key={subject.id} subject={subject} />
         ))
       ) : (
-        <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: '2rem', color: '#666' }}>
+        <div style={{ textAlign: 'center', padding: '2rem', color: '#666' }}>
           <p>No subjects found.</p>
         </div>
       )}
