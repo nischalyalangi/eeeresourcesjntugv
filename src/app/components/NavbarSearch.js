@@ -47,7 +47,7 @@ export default function NavbarSearch() {
             color: '#003366', 
             display: 'flex', 
             alignItems: 'center', 
-            marginLeft: '0.5rem',
+            marginLeft: 'auto',
             padding: '5px'
           }}
         >
