@@ -1,221 +1,92 @@
-/* 1. Reset & Base */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background-color: #f8f9fa;
-  color: #212529;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
+/* ... Keep 1. Reset & Base ... */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background-color: #f8f9fa; color: #212529; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; }
 
 /* 2. Layout Utilities */
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+.section { margin-bottom: 2rem; }
 
-.section {
-  margin-bottom: 2rem;
-}
-
-/* 3. Navbar Styles */
+/* 3. NAVBAR STYLES (Updated for Left-Align) */
 .navbar {
   background: white;
-  padding: 0; /* Remove padding from wrapper */
+  padding: 0;
   box-shadow: 0 2px 4px rgba(0,0,0,0.05);
   position: sticky;
   top: 0;
   z-index: 50;
-  /* FIX: This makes the navbar the anchor for Dropdowns & Overlays */
-  position: relative; 
+  height: 64px; /* Fixed height for consistency */
 }
 
 .nav-content {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 1rem; /* Padding lives inside here now */
-  height: 100%; 
-  /* REMOVED position: relative from here to fix the "half hidden" bug */
+  padding: 0 1rem;
+  height: 100%;
+  position: relative;
+  /* Key change: We don't use space-between anymore, we group left items */
+  gap: 1rem; 
+}
+
+/* LEFT SIDE GROUP: [Ham] [Logo] [Search Icon] */
+.nav-left-group {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem; /* Space between Ham, Logo, Search */
+  flex-grow: 1; /* Takes up space so desktop links push right */
 }
 
 .logo {
   font-weight: 800;
-  font-size: 1.5rem;
-  color: #003366; /* Navy Blue */
+  font-size: 1.3rem; /* Slightly smaller for mobile fit */
+  color: #003366; 
+  white-space: nowrap; /* Prevent logo wrapping */
 }
 
+/* Desktop Links */
 .nav-links {
-  display: none; /* Hidden on mobile */
+  display: none; 
   gap: 2rem;
   font-weight: 500;
   font-size: 0.95rem;
   color: #4b5563;
 }
 
-.nav-actions {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-/* 4. Buttons */
-.btn {
-  padding: 0.6rem 1.2rem;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  border: none;
-  font-size: 0.9rem;
-}
-
-.btn-primary {
-  background-color: #007bff;
-  color: white;
-}
-.btn-primary:hover { background-color: #0056b3; }
-
-.btn-outline {
-  background: transparent;
-  border: 1px solid #ced4da;
-  color: #212529;
-}
-
-/* 5. Feature Card Animation */
-.feature-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  text-decoration: none;
-  color: inherit;
-}
-
-.feature-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-}
-
-/* 6. Google Drive Style Files */
-.category-header {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #212529;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid #eee;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.file-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1.5rem;
-  margin-top: 1rem;
-  margin-bottom: 3rem;
-}
-
-.file-card {
-  background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 12px;
-  overflow: hidden;
-  transition: all 0.2s ease;
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  height: 180px;
-  position: relative;
-}
-
-.file-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-  border-color: #b3d4fc;
-}
-
-.file-preview {
-  flex: 1;
-  background-color: #f8f9fa;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.file-icon {
-  width: 48px;
-  height: 48px;
-  opacity: 0.8;
-}
-
-.file-info {
-  padding: 1rem;
-  background: white;
-}
-
-.file-name {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #374151;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: block;
-}
-
-.file-meta {
-  font-size: 0.75rem;
-  color: #9ca3af;
-  text-transform: uppercase;
-  font-weight: 700;
-  margin-top: 4px;
-  display: block;
-}
-
-/* 7. SEARCH BAR STYLES */
+/* SEARCH BAR STYLES */
 .search-container {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
 }
 
 .search-input {
   display: none; 
   width: 100%;
-  max-width: 250px;
-  padding: 0.5rem 1rem;
+  max-width: 300px; /* Wider desktop search */
+  padding: 0.6rem 1rem;
   border: 1px solid #ced4da;
-  border-radius: 8px;
+  border-radius: 50px; /* Rounded pill shape for "Perfect" look */
   font-size: 0.9rem;
   color: #495057;
   outline: none;
-  transition: border-color 0.2s;
+  transition: all 0.2s;
+  background: #f8f9fa;
 }
 
 .search-input:focus {
+  background: white;
   border-color: #003366;
+  box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
 }
 
+/* Mobile Icon */
 .search-toggle-icon {
-  display: block;
+  display: block; 
   cursor: pointer;
   padding: 5px;
   color: #003366;
+  /* This places it next to the logo in our flex group */
 }
 
 .search-input.mobile-active {
@@ -224,73 +95,107 @@ a {
   margin-right: 5px;
 }
 
-/* --- 8. MOBILE MENU STYLES (FIXED) --- */
+/* --- MOBILE DRAWER MENU (Slides from Left) --- */
 .hamburger-btn {
   display: block;
   background: none;
   border: none;
   cursor: pointer;
   color: #003366;
-  padding: 5px;
-  margin-left: 0.5rem;
-  z-index: 60;
+  padding: 4px;
+  margin-right: 4px;
 }
 
-/* Dropdown is now relative to the full .navbar, so it spans 100% width */
-.mobile-menu-dropdown {
-  position: absolute;
-  top: 100%; 
+/* The Drawer Backdrop */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 64px; /* Start below navbar */
   left: 0;
-  width: 100%;
+  width: 100vw;
+  height: calc(100vh - 64px);
+  background: rgba(0,0,0,0.5); /* Dimmed background */
+  z-index: 39;
+}
+
+/* The Actual Drawer */
+.mobile-menu-drawer {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  width: 280px; /* Typical drawer width */
+  height: calc(100vh - 64px);
   background: white;
-  border-top: 1px solid #f0f0f0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  padding: 0; /* Reset padding */
+  box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+  padding: 1.5rem 0;
   display: flex;
   flex-direction: column;
   z-index: 40;
-  animation: slideDown 0.2s ease-out;
+  /* Slide Animation */
+  animation: slideInLeft 0.3s ease-out forwards;
 }
 
 .mobile-link {
   font-size: 1rem;
   font-weight: 600;
   color: #374151;
-  padding: 1rem 1.5rem; /* Nice big click area */
-  border-bottom: 1px solid #f9f9f9;
-  transition: background 0.2s;
-  display: block;
+  padding: 1rem 2rem;
+  border-left: 4px solid transparent;
+  transition: all 0.2s;
 }
 
 .mobile-link:hover {
-  background-color: #f8f9fa;
+  background-color: #f0f9ff;
   color: #003366;
+  border-left-color: #003366;
 }
 
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
 }
 
 /* --- DESKTOP OVERRIDES --- */
 @media (min-width: 768px) {
-  .nav-links {
-    display: flex;
+  .nav-links { display: flex; }
+  .hamburger-btn { display: none; }
+  .mobile-menu-drawer { display: none; }
+  .mobile-menu-overlay { display: none; }
+  
+  /* Desktop Search Logic */
+  .search-input { display: block !important; }
+  .search-toggle-icon { display: none !important; }
+  
+  /* Move search to center or right on desktop */
+  .nav-left-group {
+    flex-grow: 0; /* Don't take full space */
+    gap: 2rem;
   }
-  .section {
-    margin-bottom: 3rem;
+  
+  /* On desktop, search separates from logo group */
+  .search-container {
+    margin-left: auto; /* Push to right, or center if desired */
+    margin-right: 2rem;
   }
-  .search-input {
-    display: block !important;
-    width: 250px;
-  }
-  .search-toggle-icon {
-    display: none !important;
-  }
-  .hamburger-btn {
-    display: none;
-  }
-  .mobile-menu-dropdown {
-    display: none;
-  }
+}
+
+/* ... Keep File Grid & Card styles below ... */
+.category-header { font-size: 1.25rem; font-weight: 700; color: #212529; margin-top: 2rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #eee; display: flex; align-items: center; gap: 10px; }
+.file-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1rem; margin-bottom: 3rem; }
+.file-card { background: white; border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; transition: all 0.2s ease; text-decoration: none; display: flex; flex-direction: column; height: 180px; position: relative; }
+.file-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-color: #b3d4fc; }
+.file-preview { flex: 1; background-color: #f8f9fa; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #f0f0f0; }
+.file-icon { width: 48px; height: 48px; opacity: 0.8; }
+.file-info { padding: 1rem; background: white; }
+.file-name { font-size: 0.9rem; font-weight: 600; color: #374151; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.file-meta { font-size: 0.75rem; color: #9ca3af; text-transform: uppercase; font-weight: 700; margin-top: 4px; display: block; }
+.feature-card { transition: transform 0.2s ease, box-shadow 0.2s ease; text-decoration: none; color: inherit; }
+.feature-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+.subject-grid-container { display: flex; flex-direction: column; gap: 0.8rem; }
+.subject-card-item { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.2rem; border-radius: 8px; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease; min-height: auto; }
+.subject-title { font-size: 1rem; font-weight: 600; color: #1f2937; margin: 0; line-height: 1.4; }
+.subject-domain-label { display: none; }
+@media (min-width: 768px) {
+  .subject-grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .subject-card-item { padding: 1.5rem; border-radius: 12px; min-height: 100px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+  .subject-domain-label { display: block; font-size: 0.7rem; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; opacity: 0.9; }
 }
