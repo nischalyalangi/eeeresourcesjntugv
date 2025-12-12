@@ -7,15 +7,6 @@ import { supabase } from '../../../lib/supabase'
 const REDIRECT_URL = '/admin' 
 
 // --- ICONS ---
-const GoogleIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
-    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-  </svg>
-)
-
 const EyeIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5" style={{ width: '20px', height: '20px' }}>
     <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
@@ -41,37 +32,36 @@ export default function AdminLogin() {
     setLoading(true)
     setMessage('') 
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: email,
-      password: password,
-    })
-
-    if (error) {
-      setMessage(`Error: ${error.message}`)
+    // Simple client-side validation
+    if (!email.includes('@')) {
+      setMessage('Please enter a valid email address.')
       setLoading(false)
-    } else {
+      return
+    }
+
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: password,
+      })
+
+      if (error) {
+        throw error
+      } 
+      
+      // Successful login
       await supabase.auth.setSession(data.session)
       window.location.href = REDIRECT_URL
+      
+    } catch (error) {
+      setMessage(error.message === "Invalid login credentials" 
+        ? "Invalid email or password. Please try again." 
+        : `Error: ${error.message}`)
+      setLoading(false)
     }
   }
 
-  // --- GOOGLE LOGIN HANDLER ---
-  const handleGoogleLogin = async () => {
-    setLoading(true)
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        // Redirect back to the admin page after Google login
-        redirectTo: `${window.location.origin}/admin`
-      }
-    })
-    if (error) {
-        setMessage(`Google Login Error: ${error.message}`)
-        setLoading(false)
-    }
-  }
-
-  // Common input style
+  // Common input style with focus effects
   const inputStyle = {
     width: '100%', 
     padding: '0.75rem 1rem',
@@ -80,7 +70,17 @@ export default function AdminLogin() {
     fontSize: '0.9rem',
     color: '#495057',
     outline: 'none',
-    transition: 'border-color 0.2s'
+    transition: 'border-color 0.2s, box-shadow 0.2s'
+  }
+
+  const handleFocus = (e) => {
+    e.target.style.borderColor = '#003366';
+    e.target.style.boxShadow = '0 0 0 3px rgba(0, 51, 102, 0.1)';
+  }
+
+  const handleBlur = (e) => {
+    e.target.style.borderColor = '#ced4da';
+    e.target.style.boxShadow = 'none';
   }
 
   return (
@@ -89,7 +89,8 @@ export default function AdminLogin() {
       display: 'flex', 
       alignItems: 'center', 
       justifyContent: 'center',
-      paddingBottom: '4rem'
+      paddingBottom: '4rem',
+      backgroundColor: '#f8f9fa'
     }}>
       <div style={{
         width: '100%', maxWidth: '400px', background: 'white', padding: '2.5rem',
@@ -102,33 +103,6 @@ export default function AdminLogin() {
           <p style={{ color: '#6b7280', fontSize: '0.95rem' }}>Secure Access</p>
         </div>
         
-        {/* --- GOOGLE LOGIN BUTTON --- */}
-        <button 
-            type="button"
-            onClick={handleGoogleLogin}
-            disabled={loading}
-            style={{
-                width: '100%', padding: '0.75rem', borderRadius: '8px', 
-                border: '1px solid #d1d5db', backgroundColor: 'white',
-                color: '#374151', fontSize: '0.95rem', fontWeight: '600',
-                cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                gap: '10px', marginBottom: '1.5rem', transition: 'background-color 0.2s'
-            }}
-            onMouseEnter={(e) => e.target.style.backgroundColor = '#f9fafb'}
-            onMouseLeave={(e) => e.target.style.backgroundColor = 'white'}
-        >
-            <GoogleIcon />
-            Sign in with Google
-        </button>
-
-        <div style={{ 
-            display: 'flex', alignItems: 'center', margin: '0 0 1.5rem 0', color: '#9ca3af', fontSize: '0.85rem' 
-        }}>
-            <div style={{ flex: 1, height: '1px', background: '#e5e7eb' }}></div>
-            <span style={{ padding: '0 10px' }}>OR</span>
-            <div style={{ flex: 1, height: '1px', background: '#e5e7eb' }}></div>
-        </div>
-
         {/* Email/Password Form */}
         <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           <div>
@@ -139,8 +113,9 @@ export default function AdminLogin() {
               onChange={(e) => setEmail(e.target.value)} 
               required 
               style={inputStyle} 
-              onFocus={(e) => e.target.style.borderColor = '#003366'}
-              onBlur={(e) => e.target.style.borderColor = '#ced4da'}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
+              placeholder="admin@jntugv.edu.in"
             />
           </div>
           
@@ -153,8 +128,9 @@ export default function AdminLogin() {
                 onChange={(e) => setPassword(e.target.value)} 
                 required 
                 style={{ ...inputStyle, paddingRight: '2.5rem' }}
-                onFocus={(e) => e.target.style.borderColor = '#003366'}
-                onBlur={(e) => e.target.style.borderColor = '#ced4da'}
+                onFocus={handleFocus}
+                onBlur={handleBlur}
+                placeholder="••••••••"
               />
               <button 
                 type="button" 
@@ -164,14 +140,15 @@ export default function AdminLogin() {
                   background: 'none', border: 'none', cursor: 'pointer', color: '#6b7280',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0
                 }}
+                title={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeSlashedIcon /> : <EyeIcon />}
               </button>
             </div>
           </div>
           
-          <button type="submit" disabled={loading} style={{ marginTop: '0.5rem', width: '100%', padding: '0.85rem', borderRadius: '8px', border: 'none', backgroundColor: '#003366', color: 'white', fontSize: '1rem', fontWeight: '600', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1 }}>
-            {loading ? 'Authenticating...' : 'Sign In'}
+          <button type="submit" disabled={loading} style={{ marginTop: '0.5rem', width: '100%', padding: '0.85rem', borderRadius: '8px', border: 'none', backgroundColor: '#003366', color: 'white', fontSize: '1rem', fontWeight: '600', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.8 : 1, transition: 'background-color 0.2s' }}>
+            {loading ? 'Verifying...' : 'Sign In'}
           </button>
           
           {message && <div style={{ padding: '0.75rem', borderRadius: '8px', fontSize: '0.9rem', textAlign: 'center', backgroundColor: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca' }}>{message}</div>}
