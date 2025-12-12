@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import NavbarSearch from './NavbarSearch' // Import the new component
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -13,7 +14,7 @@ export default function Navbar() {
     <nav className="navbar">
       <div className="nav-content">
         
-        {/* LEFT GROUP: Hamburger + Logo + Search (Visible on ALL devices) */}
+        {/* LEFT GROUP: Hamburger + Logo + Search */}
         <div className="nav-left-group">
           
           {/* 1. Hamburger Button (Mobile Only via CSS) */}
@@ -36,24 +37,9 @@ export default function Navbar() {
             eeeresources jntugv
           </Link>
 
-          {/* 3. Search Icon (Visible Everywhere) */}
-          {/* We point this to /resources so users can search from anywhere */}
-          <Link 
-            href="/resources" 
-            onClick={closeMenu}
-            aria-label="Search Website"
-            style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              color: '#003366', 
-              marginLeft: '0.5rem',
-              cursor: 'pointer'
-            }}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
-          </Link>
+          {/* 3. Real Search Component */}
+          {/* This will render the icon, and when clicked, open the input overlay */}
+          <NavbarSearch />
         </div>
 
         {/* RIGHT GROUP: Desktop Links */}
